@@ -1,6 +1,6 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ: Stable Diffusion v1.5 (`stable-diffusion-v1-5/stable-diffusion-v1-5`) chạy trên Google Colab, GPU T4, thư viện `diffusers`. Ảnh 768×432, mỗi nhóm sinh 5 ảnh. Nhãn được tạo trước bằng AI (Claude), sau đó mình rà và chỉnh lại trên trình gán nhãn của lab (`scripts/label_ai.py`).
+- Model / công cụ: Stable Diffusion v1.5 (`stable-diffusion-v1-5/stable-diffusion-v1-5`) chạy trên Google Colab, GPU T4, thư viện `diffusers`. Ảnh 768×432, mỗi nhóm sinh 5 ảnh.
 - Prompt (ghi các prompt đã dùng): dùng nguyên prompt gợi ý trong GUIDE, không có negative prompt.
   - G1: `dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus`
   - G2: `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections`
