@@ -1,7 +1,21 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+- Model / công cụ: Stable Diffusion v1.5 (`stable-diffusion-v1-5/stable-diffusion-v1-5`) chạy trên Google Colab, GPU T4, thư viện `diffusers`. Ảnh 768×432, mỗi nhóm sinh 5 ảnh. Nhãn được tạo trước bằng AI (Claude), sau đó mình rà và chỉnh lại trên trình gán nhãn của lab (`scripts/label_ai.py`).
+- Prompt (ghi các prompt đã dùng): dùng nguyên prompt gợi ý trong GUIDE, không có negative prompt.
+  - G1: `dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus`
+  - G2: `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections`
+  - G3: `dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime`
+  - G4: `dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside`
+  - G5: `dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians`
+- Số ảnh sinh ra: 25 (5 nhóm × 5 ảnh)            Số ảnh giữ lại: 25 (không loại ảnh nào vì không có ảnh hỏng hoàn toàn, nhưng G2 và G5 chất lượng thấp, xem bên dưới)
 - Lỗi thường gặp ở ảnh AI:
+  - G1: có trẻ em và đường dân cư khá thật, nhưng không có xe buýt, model vẽ xe van hoặc xe khách nhỏ. Cũng không có cảnh trẻ "bước ra từ sau xe", trẻ chỉ đứng hoặc đi giữa đường. Một ảnh trẻ đang chạy xe máy.
+  - G2: cả 5 ảnh gần như chỉ là đèn nhoè và mặt đường phản chiếu. Không thấy rõ người băng qua đường, xe chỉ là vệt đèn, có ảnh không gán được box nào.
+  - G3: đúng ngõ hẹp nhưng chủ yếu là xe máy, rất ít ô tô đỗ, người nhỏ và bị che.
+  - G4: sương mù trông thật, nhưng đường gần như trống, không có người bên đường như prompt yêu cầu. Một ảnh không có vật nào.
+  - G5: góc nhìn từ trên cao chứ không phải dashcam. Xe bị méo, dính vào nhau, nhiều ảnh bị nhoè chuyển động. Có quá nhiều vật nhỏ nên chỉ gán được những xe và người to, rõ.
+  - Chung: model hay bỏ qua chi tiết quan trọng trong prompt (xe buýt, người qua đường, người bên đường), thích vẽ ảnh "đẹp" kiểu bokeh hơn là ảnh camera xe thật.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - Hơn: bối cảnh Việt Nam thật hơn hẳn (nhà ống, dây điện, xe máy, hàng quán), ánh sáng và thời tiết đa dạng (nắng, đêm mưa, sương mù), người và xe nhiều kiểu khác nhau, không bị lặp một người như CARLA.
+  - Kém: không điều khiển được vị trí vật, khó tạo đúng tình huống mong muốn (người bước ra sau xe buýt). Hay có xe hoặc người bị méo, ảnh nhoè. Không có nhãn sẵn nên phải gán tay, box kém chính xác hơn nhãn mô phỏng của CARLA. Góc camera không cố định nên không giống dữ liệu camera thật trên xe.
+  - Lần sau: thêm negative prompt (`blurry, bokeh, aerial view, deformed`), ghi rõ `eye level, from driver seat` và sinh nhiều ảnh hơn để chọn lọc.
